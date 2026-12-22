@@ -169,7 +169,6 @@ export function OvraPage() {
     if (!stage || !track) return;
 
     const rootEl = document.documentElement;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let disposed = false;
     let currentMetrics: ScaleMetrics = computeScale(window.innerWidth, window.innerHeight);
@@ -190,7 +189,7 @@ export function OvraPage() {
     const stepQueue = createStepQueueState();
 
     const wordStates: Record<'w0' | 'w1' | 'w3', WordState> = {
-      w0: 'in',
+      w0: 'out-down',
       w1: 'out-down',
       w3: 'out-down',
     };
@@ -378,6 +377,7 @@ export function OvraPage() {
         spans.push(inner);
       }
       el.appendChild(frag);
+      el.dataset.stripCount = String(count);
 
       wordMeta[key] = { left: leftPx, width: targetWordWidth, fontSize, spans, rands };
     };
@@ -523,7 +523,6 @@ export function OvraPage() {
         const span = meta.spans[i];
         span.getAnimations().forEach((a) => a.cancel());
         span.style.transform = toTransform;
-        if (reducedMotion) continue;
 
         const base = mode === 'leave' ? 400 : 1100;
         const delay = base + meta.rands[i] * 260;
@@ -547,14 +546,6 @@ export function OvraPage() {
     };
 
     const triggerSectionEnterEffects = (to: number, forward: boolean) => {
-      if (reducedMotion) {
-        if (to === 3) {
-          const tick = getEl('tick');
-          if (tick) tick.textContent = '249';
-        }
-        return;
-      }
-
       if (to === 1 && forward) {
         const w1 = getEl('w1');
         if (w1) {
@@ -644,12 +635,6 @@ export function OvraPage() {
         tweenRaf = null;
       }
 
-      if (reducedMotion) {
-        pos = to;
-        applyTrackTransform();
-        return;
-      }
-
       const startPos = pos;
       const deltaPos = to - startPos;
       const startTime = performance.now();
@@ -730,23 +715,16 @@ export function OvraPage() {
       if (introStarted || disposed) return;
       introStarted = true;
 
-      rootEl.classList.add('ready');
-
-      if (reducedMotion) {
-        const w0 = getEl('w0');
-        if (w0) w0.style.transform = 'none';
-        wordStates.w0 = 'in';
-        wordMeta.w0.spans.forEach((s) => {
-          s.style.transform = 'none';
-        });
-        enableInput();
-        return;
-      }
-
       const w0 = getEl('w0');
       const meta = wordMeta.w0;
       const cx = computeGiantWordIntroTransform(window.innerWidth, meta.left, meta.width, 0.345);
       const smallTransform = `translate(${cx}px, 0) scale(0.345)`;
+
+      // Position w0 at small centered transform before revealing html.ready
+      if (w0) {
+        w0.style.transform = smallTransform;
+      }
+      rootEl.classList.add('ready');
 
       // 1. t = 200 ms, small word assembles from below
       if (w0) {
@@ -856,7 +834,7 @@ export function OvraPage() {
       enableInput();
     }, INTRO_FAILSAFE_MS);
 
-    // Wait for fonts before first layout, then start intro
+    // Wait for fonts (both explicit loads and document.fonts.ready) before first layout, then start intro
     const waitForFonts = async () => {
       try {
         await Promise.race([
@@ -864,8 +842,9 @@ export function OvraPage() {
             document.fonts.load('800 100px "Inter Tight"'),
             document.fonts.load('400 16px Inter'),
             document.fonts.load('700 16px Inter'),
+            document.fonts.ready,
           ]),
-          new Promise((resolve) => window.setTimeout(resolve, 3500)),
+          new Promise((resolve) => window.setTimeout(resolve, 4000)),
         ]);
       } catch {
         // Proceed with fallback fonts if font load fails

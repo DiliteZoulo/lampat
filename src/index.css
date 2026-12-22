@@ -235,14 +235,9 @@ html.port .soc {
   transform: translateY(-50%);
 }
 
-html:not(.ready) .intro-hide {
+html:not(.ready) .intro-hide,
+html:not(.ready) .giant {
   opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-hide {
-    opacity: 1 !important;
-  }
 }
 
 .preorder-dialog-backdrop {
