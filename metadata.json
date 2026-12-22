@@ -1,0 +1,6 @@
+{
+  "name": "OVRA — Ceramic Pendant Lamp",
+  "description": "Four-section editorial product landing page for Ovra, a matte ceramic pendant lamp with a glowing opal diffuser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

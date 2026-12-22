@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjjwiaWy5S.woff2") format("woff2");
+}
+
+:root {
+  --bg: #F6F1EC;
+  --ink: #21170F;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  touch-action: none;
+}
+
+#track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.ovra-section {
+  position: relative;
+  width: 100%;
+  height: 100lvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.ovra-section > * {
+  position: absolute;
+}
+
+.lamp {
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform, translate;
+}
+
+.lamp::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 2px);
+  height: 3000px;
+  left: var(--cx, 50%);
+  transform: translateX(-50%);
+  width: var(--cord-w, 2px);
+  background: var(--cord-color, #21170F);
+  pointer-events: none;
+}
+
+.line-art {
+  pointer-events: none;
+}
+
+.line-art::before {
+  content: "";
+  position: absolute;
+  height: 3000px;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--la-cord-w, 6px);
+  border-left: 1.4px solid var(--ink);
+  border-right: 1.4px solid var(--ink);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+html.port .lamp::before,
+html.port .line-art::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--ft, 0px), #000 calc(var(--ft, 0px) + 50px));
+  mask-image: linear-gradient(to bottom, transparent var(--ft, 0px), #000 calc(var(--ft, 0px) + 50px));
+}
+
+html.port .soc {
+  display: none !important;
+}
+
+.ovra-logo {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ovra-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ovra-nav-link {
+  position: absolute;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 450;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.ovra-nav-link:hover {
+  opacity: 0.6;
+}
+
+.ovra-nav-link:focus-visible,
+.ovra-btn:focus-visible,
+.ovra-logo:focus-visible,
+.soc a:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.soc {
+  display: flex;
+  align-items: center;
+}
+
+.soc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.soc a:hover {
+  opacity: 0.6;
+}
+
+.ovra-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ovra-btn:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.giant {
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--ink);
+  user-select: none;
+}
+
+.giant .ghost {
+  display: inline-block;
+  visibility: hidden;
+}
+
+.giant .strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.giant .strip > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.spec-bullet::before {
+  content: "";
+  position: absolute;
+  width: var(--dot-d, 4px);
+  height: var(--dot-d, 4px);
+  border-radius: 9999px;
+  background-color: var(--ink);
+  left: calc(-3.2 * var(--dot-d, 4px));
+  top: 0.62em;
+  transform: translateY(-50%);
+}
+
+html:not(.ready) .intro-hide {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hide {
+    opacity: 1 !important;
+  }
+}
+
+.preorder-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(33, 23, 15, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.preorder-dialog {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 28px;
+}
