@@ -244,18 +244,39 @@ html:not(.ready) .giant {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(33, 23, 15, 0.36);
+  background: rgba(33, 23, 15, 0.34);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  justify-content: flex-end;
+  animation: ovraFadeIn 0.22s ease both;
 }
 
 .preorder-dialog {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
+  height: 100%;
+  overflow-y: auto;
   background: var(--bg);
   color: var(--ink);
-  border: 1.5px solid var(--ink);
-  padding: 28px;
+  border-left: 1.5px solid var(--ink);
+  padding: 26px 32px;
+  box-sizing: border-box;
+  animation: ovraDrawerIn 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes ovraFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ovraDrawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 520px) {
+  .preorder-dialog {
+    max-width: 100%;
+    border-left: none;
+    padding: 28px 20px;
+  }
 }

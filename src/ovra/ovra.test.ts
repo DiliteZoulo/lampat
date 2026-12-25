@@ -12,6 +12,9 @@ import {
   seededStripRandoms,
   easeInOutCubic,
   easeOutCubic,
+  formatNumberSpaces,
+  formatDA,
+  generateOrderRef,
 } from './math';
 import {
   LAYOUT_LANDSCAPE,
@@ -109,7 +112,6 @@ test('wheel: two overlapping flicks move 2', () => {
 
 test('wheel: a 3 s steady drag moves 3', () => {
   const events: Array<{ time: number; deltaY: number }> = [];
-  // Sustained drag at delta 20 every 50 ms for 3000 ms (step at 0, 1650 -> wait if 3500ms -> 3 steps; let's check at 3s with slight re-arm or check raw step count)
   for (let t = 0; t <= 3350; t += 50) {
     events.push({ time: t, deltaY: 20 });
   }
@@ -161,17 +163,25 @@ test('lamp and line-art placements match design formulas', () => {
   assert.ok(Math.abs(portL1.fadeTop - (3000 - portL1.top + 58)) < 0.01);
 });
 
-test('parallax, countdown, easing, giant word and seeded strip PRNG', () => {
+test('parallax, DA formatting, order ref, countdown, easing, giant word and seeded strip PRNG', () => {
   assert.equal(computeHeroParallaxY(0, 810), 0);
   assert.ok(Math.abs(computeHeroParallaxY(1, 810) - -0.82 * 810) < 0.001);
   assert.equal(computeHeroParallaxY(2.5, 810), -0.82 * 810);
 
-  assert.equal(computeCountdownPrice(0), 268);
-  assert.equal(computeCountdownPrice(300), 268);
-  assert.equal(computeCountdownPrice(1100), 249);
-  assert.equal(computeCountdownPrice(1500), 249);
+  assert.equal(formatNumberSpaces(24900), '24 900');
+  assert.equal(formatNumberSpaces(26800), '26 800');
+  assert.equal(formatDA(24900), '24 900 DA');
+  assert.equal(formatDA(49800), '49 800 DA');
+  assert.equal(generateOrderRef(0), 'OV-1000');
+  assert.equal(generateOrderRef(0.5), 'OV-5500');
+  assert.match(generateOrderRef(), /^OV-\d{4}$/);
+
+  assert.equal(computeCountdownPrice(0), 26800);
+  assert.equal(computeCountdownPrice(300), 26800);
+  assert.equal(computeCountdownPrice(1100), 24900);
+  assert.equal(computeCountdownPrice(1500), 24900);
   const mid = computeCountdownPrice(700);
-  assert.ok(mid > 249 && mid < 268);
+  assert.ok(mid > 24900 && mid < 26800);
 
   assert.equal(easeInOutCubic(0), 0);
   assert.equal(easeInOutCubic(0.5), 0.5);
@@ -186,8 +196,8 @@ test('parallax, countdown, easing, giant word and seeded strip PRNG', () => {
   assert.equal(strips.sw, 26);
   assert.equal(strips.count, Math.ceil(692 / 26) + 1);
 
-  const r1 = seededStripRandoms('ovra', 10);
-  const r2 = seededStripRandoms('ovra', 10);
+  const r1 = seededStripRandoms('préco', 10);
+  const r2 = seededStripRandoms('préco', 10);
   assert.deepEqual(r1, r2);
   for (const val of r1) {
     assert.ok(val >= 0 && val < 1);

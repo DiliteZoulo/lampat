@@ -143,7 +143,7 @@ export interface FrameLayout {
 export const LAYOUT_LANDSCAPE: FrameLayout = {
   chrome: {
     logo: { x: 60, y: 36, width: 24 },
-    nav: { xs: [144, 227, 307], y: 34, size: 17 },
+    nav: { xs: [144, 227, 332], y: 34, size: 17 },
     soc: { x: 1288, y: 38, size: 20, gap: 6 },
   },
   s0: {
@@ -152,7 +152,7 @@ export const LAYOUT_LANDSCAPE: FrameLayout = {
     w0: { word: 'ovra', left: 48, baseline: 424, width: 692 },
     L2: { crop: 'q2', centreX: 877, bottomY: 443, width: 314 },
     L3: { crop: 'q0', centreX: 768, bottomY: 783, width: 375 },
-    price: { x: 58, y: 505, size: 28 },
+    price: { x: 58, y: 508, size: 24 },
     copy0: { x: 190, top: 508, width: 330, fontSize: 17, lineHeight: 26 },
     btn0: { x: 190, top: 662, width: 178, height: 48, fontSize: 18 },
   },
@@ -182,14 +182,14 @@ export const LAYOUT_LANDSCAPE: FrameLayout = {
     btn3: { x: 109, top: 222, width: 172, height: 48, fontSize: 18 },
     LA: { centreX: 909, domeBottomY: 330, width: 306 },
     LB: { centreX: 1202, domeBottomY: 234, width: 228 },
-    w3: { word: 'preorder', left: 44, baseline: 700, width: 1024 },
+    w3: { word: 'préco', left: 44, baseline: 700, width: 760 },
   },
 };
 
 export const LAYOUT_PORTRAIT: FrameLayout = {
   chrome: {
     logo: { x: 20, y: 22, width: 20 },
-    nav: { xs: [64, 112, 163], y: 22, size: 13 },
+    nav: { xs: [64, 112, 178], y: 22, size: 13 },
     soc: null,
   },
   s0: {
@@ -200,7 +200,7 @@ export const LAYOUT_PORTRAIT: FrameLayout = {
     L3: { crop: 'q0', centreX: 218, bottomY: 424, width: 172 },
     price: { x: 20, y: 570, size: 22 },
     copy0: { x: 20, top: 610, width: 350, fontSize: 15, lineHeight: 22 },
-    btn0: { x: 20, top: 722, width: 156, height: 44, fontSize: 16 },
+    btn0: { x: 20, top: 722, width: 184, height: 44, fontSize: 16 },
   },
   s1: {
     B1: { crop: 'q3', centreX: 338, bottomY: 110, width: 150, blur: 10 },
@@ -211,7 +211,7 @@ export const LAYOUT_PORTRAIT: FrameLayout = {
   },
   s2: {
     copy2: { x: 20, top: 452, width: 350, fontSize: 14, lineHeight: 21 },
-    btn2: { x: 20, top: 560, width: 156, height: 44, fontSize: 15 },
+    btn2: { x: 20, top: 560, width: 184, height: 44, fontSize: 15 },
     specsL: { x: 20, y: 642, size: 15 },
     bullets: [
       { x: 34, top: 672, width: 100, fontSize: 12, lineHeight: 17 },
@@ -224,36 +224,39 @@ export const LAYOUT_PORTRAIT: FrameLayout = {
     X: { crop: 'c', centreX: 250, bottomY: 428, width: 196 },
   },
   s3: {
-    head: { x: 20, y: 440, size: 27 },
-    btn3: { x: 20, top: 492, width: 156, height: 44, fontSize: 15 },
+    head: { x: 20, y: 440, size: 23 },
+    btn3: { x: 20, top: 492, width: 184, height: 44, fontSize: 15 },
     LA: { centreX: 292, domeBottomY: 380, width: 170 },
     LB: { centreX: 226, domeBottomY: 205, width: 90 },
-    w3: { word: 'preorder', left: 12, baseline: 700, width: 366 },
+    w3: { word: 'préco', left: 12, baseline: 700, width: 320 },
   },
 };
 
+export const UNIT_PRICE_DA = 24900;
+export const COUNTDOWN_START_DA = 26800;
+
 export const SPEC_ITEMS: Array<[string, string]> = [
-  ['24W integrated', 'LED (2300 lm)'],
-  ['2700K warm white', '(CRI 90)'],
+  ['24W intégré', 'LED (2300 lm)'],
+  ['2700K blanc chaud', '(IRC 90)'],
   ['Dimmable', '(triac / 0–10V)'],
-  ['12" (300 mm)', 'diameter'],
-  ['Matte ceramic', 'shade'],
-  ['10 ft (3 m)', 'fabric cord'],
+  ['300 mm', 'de diamètre'],
+  ['Abat-jour en', 'céramique mate'],
+  ['Cordon textile', 'de 3 m'],
 ];
 
 export const COPY = {
-  hero: 'Ovra is a pendant lamp that brings soft, ambient light to any space, with a simple dome form, matte ceramic finish, and a warm, diffused glow.',
+  hero: 'Ovra est une suspension qui apporte une lumière douce et enveloppante à chaque espace, avec un dôme épuré en céramique mate et une lueur chaude diffusée.',
   concept1:
-    'The project explores a pendant lamp that distills light to its essentials, finding a balance between form, material, and atmosphere.',
+    'Le projet explore une suspension qui réduit la lumière à l’essentiel, en trouvant l’équilibre juste entre forme, matière et atmosphère.',
   concept2:
-    'The dome is inspired by a timeless silhouette, reinterpreted for modern spaces with a matte ceramic finish and a soft, uniform glow from an opal diffuser.',
+    'Le dôme s’inspire d’une silhouette intemporelle, réinterprétée pour les intérieurs modernes avec une finition en céramique mate et un éclairage homogène grâce à son diffuseur opale.',
   exploded:
-    'Ovra is built for lasting, everyday use, with an efficient LED light engine, a high-transmission opal diffuser, and a simple, serviceable design that comes apart with ease.',
+    'Ovra est conçue pour un usage durable au quotidien, avec un module LED performant, un diffuseur opale haute transmission et une conception simple et réparable qui se démonte facilement.',
 };
 
 export const FINISHES = [
-  { id: 'apricot', name: 'Apricot', swatch: '#F2A688', cord: '#C88F6F' },
-  { id: 'coral', name: 'Coral', swatch: '#F49A77', cord: '#D58767' },
-  { id: 'cocoa', name: 'Cocoa', swatch: '#584838', cord: '#715849' },
-  { id: 'cream', name: 'Cream', swatch: '#E7DDD2', cord: '#CCBCAA' },
+  { id: 'abricot', name: 'Abricot', swatch: '#F2A688', cord: '#C88F6F' },
+  { id: 'corail', name: 'Corail', swatch: '#F49A77', cord: '#D58767' },
+  { id: 'cacao', name: 'Cacao', swatch: '#584838', cord: '#715849' },
+  { id: 'creme', name: 'Crème', swatch: '#E8DFD5', cord: '#CCBCAA' },
 ] as const;

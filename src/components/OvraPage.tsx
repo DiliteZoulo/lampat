@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   COPY,
+  COUNTDOWN_START_DA,
   HERO_LAMP_DROP_DELAYS,
   IMAGE_URLS,
   INTRO_ENABLE_INPUT_MS,
@@ -10,6 +11,7 @@ import {
   SECTION_COUNT,
   SECTION_DURATION_MS,
   SPEC_ITEMS,
+  UNIT_PRICE_DA,
   type GiantWordSpec,
   type LampSpec,
   type LineArtSpec,
@@ -26,6 +28,7 @@ import {
   computeStripLayout,
   computeTextPlacement,
   easeInOutCubic,
+  formatNumberSpaces,
   seededStripRandoms,
   type ScaleMetrics,
 } from '../ovra/math';
@@ -57,9 +60,10 @@ interface SharedChromeProps {
   sectionIndex: number;
   isHero: boolean;
   onNavigate: (targetSection: number) => void;
+  onOpenPreorder: () => void;
 }
 
-function SharedChrome({ sectionIndex, isHero, onNavigate }: SharedChromeProps) {
+function SharedChrome({ sectionIndex, isHero, onNavigate, onOpenPreorder }: SharedChromeProps) {
   const hideClass = isHero ? ' intro-hide' : '';
   return (
     <>
@@ -68,7 +72,7 @@ function SharedChrome({ sectionIndex, isHero, onNavigate }: SharedChromeProps) {
         className={`ovra-logo${hideClass}`}
         data-chrome="logo"
         data-section-chrome={sectionIndex}
-        aria-label="Ovra home"
+        aria-label="Ovra accueil"
         onClick={(e) => {
           e.preventDefault();
           onNavigate(0);
@@ -78,7 +82,7 @@ function SharedChrome({ sectionIndex, isHero, onNavigate }: SharedChromeProps) {
       </a>
 
       <nav
-        aria-label={sectionIndex === 0 ? 'Primary navigation' : `Section ${sectionIndex + 1} navigation`}
+        aria-label={sectionIndex === 0 ? 'Navigation principale' : `Navigation section ${sectionIndex + 1}`}
         className={`contents`}
       >
         <a
@@ -103,7 +107,7 @@ function SharedChrome({ sectionIndex, isHero, onNavigate }: SharedChromeProps) {
             onNavigate(1);
           }}
         >
-          About
+          À propos
         </a>
         <a
           href="#"
@@ -112,10 +116,10 @@ function SharedChrome({ sectionIndex, isHero, onNavigate }: SharedChromeProps) {
           data-section-chrome={sectionIndex}
           onClick={(e) => {
             e.preventDefault();
-            onNavigate(3);
+            onOpenPreorder();
           }}
         >
-          Store
+          Boutique
         </a>
       </nav>
 
@@ -281,7 +285,9 @@ export function OvraPage() {
       const p = computeButtonPlacement(spec, metrics);
       el.style.left = `${p.left}px`;
       el.style.top = `${p.top}px`;
-      el.style.width = `${p.width}px`;
+      el.style.width = 'auto';
+      el.style.minWidth = `${p.width}px`;
+      el.style.gap = `${Math.max(14, 18 * metrics.S)}px`;
       el.style.height = `${p.height}px`;
       el.style.fontSize = `${p.fontSize}px`;
       el.style.paddingLeft = `${p.paddingX}px`;
@@ -595,16 +601,18 @@ export function OvraPage() {
             cancelAnimationFrame(tickRaf);
             tickRaf = null;
           }
-          tick.textContent = '268';
+          tick.textContent = formatNumberSpaces(COUNTDOWN_START_DA);
           const startTime = performance.now();
           const stepTick = (now: number) => {
             if (disposed) return;
             const elapsed = now - startTime;
-            tick.textContent = String(computeCountdownPrice(elapsed, 268, 249));
+            tick.textContent = formatNumberSpaces(
+              computeCountdownPrice(elapsed, COUNTDOWN_START_DA, UNIT_PRICE_DA)
+            );
             if (elapsed < 1100) {
               tickRaf = requestAnimationFrame(stepTick);
             } else {
-              tick.textContent = '249';
+              tick.textContent = formatNumberSpaces(UNIT_PRICE_DA);
               tickRaf = null;
             }
           };
@@ -947,12 +955,16 @@ export function OvraPage() {
     navigateRef.current(section);
   };
 
+  const handleOpenPreorder = () => {
+    setDialogOpen(true);
+  };
+
   return (
     <>
       <main id="stage" ref={stageRef} data-section="0" data-ready="false">
         <div id="track" ref={trackRef}>
           {/* Section 1: Hero */}
-          <section id="s0" className="ovra-section" aria-label="Ovra hero">
+          <section id="s0" className="ovra-section" aria-label="Ovra présentation">
             <div className="lamp intro-hide" data-key="L1" aria-hidden="true" />
             <div className="lamp intro-hide" data-key="L4" aria-hidden="true" />
             <h1
@@ -966,19 +978,20 @@ export function OvraPage() {
             <div className="lamp intro-hide" data-key="L3" aria-hidden="true" />
 
             <div
-              className="intro-hide font-bold tracking-[-0.02em] leading-none"
+              className="intro-hide font-bold tracking-[-0.02em] leading-none whitespace-nowrap"
               data-key="price"
             >
+              {formatNumberSpaces(UNIT_PRICE_DA)}
               <span
                 style={{
-                  fontSize: '0.5em',
-                  verticalAlign: '0.75em',
-                  marginRight: '0.06em',
+                  fontSize: '0.44em',
+                  verticalAlign: '0.68em',
+                  marginLeft: '0.16em',
+                  letterSpacing: '0.02em',
                 }}
               >
-                $
+                DA
               </span>
-              249
             </div>
 
             <p className="intro-hide m-0 font-normal" data-key="copy0">
@@ -991,14 +1004,19 @@ export function OvraPage() {
               data-key="btn0"
               onClick={(e) => {
                 e.preventDefault();
-                handleNavigate(3);
+                handleOpenPreorder();
               }}
             >
-              <span>Preorder</span>
+              <span>Précommander</span>
               <ArrowRightSvg width={16} />
             </a>
 
-            <SharedChrome sectionIndex={0} isHero={true} onNavigate={handleNavigate} />
+            <SharedChrome
+              sectionIndex={0}
+              isHero={true}
+              onNavigate={handleNavigate}
+              onOpenPreorder={handleOpenPreorder}
+            />
           </section>
 
           {/* Section 2: Concept */}
@@ -1018,11 +1036,16 @@ export function OvraPage() {
               <span className="ghost">concept</span>
             </h2>
 
-            <SharedChrome sectionIndex={1} isHero={false} onNavigate={handleNavigate} />
+            <SharedChrome
+              sectionIndex={1}
+              isHero={false}
+              onNavigate={handleNavigate}
+              onOpenPreorder={handleOpenPreorder}
+            />
           </section>
 
           {/* Section 3: Exploded View */}
-          <section id="s2" className="ovra-section" aria-label="Specifications and exploded view">
+          <section id="s2" className="ovra-section" aria-label="Caractéristiques et vue éclatée">
             <p className="m-0 font-normal" data-key="copy2">
               {COPY.exploded}
             </p>
@@ -1033,10 +1056,10 @@ export function OvraPage() {
               data-key="btn2"
               onClick={(e) => {
                 e.preventDefault();
-                handleNavigate(3);
+                handleOpenPreorder();
               }}
             >
-              <span>Preorder</span>
+              <span>Précommander</span>
               <ArrowRightSvg width={16} />
             </a>
 
@@ -1058,16 +1081,21 @@ export function OvraPage() {
 
             <div className="lamp" data-key="X" aria-hidden="true" />
 
-            <SharedChrome sectionIndex={2} isHero={false} onNavigate={handleNavigate} />
+            <SharedChrome
+              sectionIndex={2}
+              isHero={false}
+              onNavigate={handleNavigate}
+              onOpenPreorder={handleOpenPreorder}
+            />
           </section>
 
           {/* Section 4: Preorder */}
-          <section id="s3" className="ovra-section" aria-label="Preorder">
+          <section id="s3" className="ovra-section" aria-label="Précommande">
             <h2
               className="m-0 font-semibold tracking-[-0.025em] leading-[1.1] whitespace-nowrap"
               data-key="head"
             >
-              Preorder now for $<span id="tick" data-key="tick">249</span>
+              Précommander pour <span id="tick" data-key="tick" className="tabular-nums">24 900</span> DA
             </h2>
 
             <a
@@ -1076,10 +1104,10 @@ export function OvraPage() {
               data-key="btn3"
               onClick={(e) => {
                 e.preventDefault();
-                setDialogOpen(true);
+                handleOpenPreorder();
               }}
             >
-              <span>Preorder</span>
+              <span>Précommander</span>
               <ArrowRightSvg width={16} />
             </a>
 
@@ -1091,11 +1119,16 @@ export function OvraPage() {
               <LineArtLampSvg />
             </div>
 
-            <div className="giant" data-key="w3" aria-label="preorder">
-              <span className="ghost">preorder</span>
+            <div className="giant" data-key="w3" aria-label="préco">
+              <span className="ghost">préco</span>
             </div>
 
-            <SharedChrome sectionIndex={3} isHero={false} onNavigate={handleNavigate} />
+            <SharedChrome
+              sectionIndex={3}
+              isHero={false}
+              onNavigate={handleNavigate}
+              onOpenPreorder={handleOpenPreorder}
+            />
           </section>
         </div>
       </main>

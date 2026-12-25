@@ -50,7 +50,20 @@ export function computeHeroParallaxY(pos: number, innerHeight: number): number {
   return p0 === 0 ? 0 : -0.82 * p0 * innerHeight;
 }
 
-export function computeCountdownPrice(elapsedMs: number, start = 268, end = 249): number {
+export function formatNumberSpaces(n: number): string {
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+export function formatDA(n: number): string {
+  return `${formatNumberSpaces(n)} DA`;
+}
+
+export function generateOrderRef(randomValue = Math.random()): string {
+  const code = 1000 + Math.floor(clamp(randomValue, 0, 0.999999) * 9000);
+  return `OV-${code}`;
+}
+
+export function computeCountdownPrice(elapsedMs: number, start = 26800, end = 24900): number {
   const delay = 300;
   const duration = 800;
   if (elapsedMs <= delay) return start;
